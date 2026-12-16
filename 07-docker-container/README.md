@@ -85,6 +85,71 @@ jobs:
 
 ---
 
+## 🐍 Using Python `venv` (Virtual Environments)
+
+Even when you use a Python Docker container, it's a **best practice** to use a virtual environment (`venv`) to keep your project's dependencies isolated from the system Python.
+
+### What is `venv`?
+
+`venv` is Python's built-in tool for creating isolated environments. Think of it like a separate bubble for each project — if Project A needs `requests==2.25` and Project B needs `requests==2.30`, `venv` keeps them from conflicting.
+
+### `venv` on a Regular Runner (Ubuntu)
+
+```yaml
+jobs:
+  test-python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Create and activate virtual environment
+        run: |
+          python -m venv venv
+          source venv/bin/activate
+
+      - name: Install dependencies
+        run: |
+          source venv/bin/activate
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: |
+          source venv/bin/activate
+          pytest
+```
+
+⚠️ **Important:** Each `run:` step gets a fresh shell, so you need to `source venv/bin/activate` in every step that uses the virtual environment.
+
+### `venv` Inside a Docker Container
+
+```yaml
+jobs:
+  test-python:
+    runs-on: ubuntu-latest
+    container: python:3.11
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Create and activate virtual environment
+        run: |
+          python -m venv venv
+          source venv/bin/activate
+
+      - name: Install dependencies
+        run: |
+          source venv/bin/activate
+          pip install -r requirements.txt
+```
+
+---
+
 ## 🏷️ Popular Container Images
 
 | Image | Use For |
@@ -105,15 +170,19 @@ jobs:
 - The container image must be from Docker Hub or a registry you have access to
 - Containers give you exact control over the tools and versions available
 - `runs-on` is still needed (the container runs on top of the runner)
+- **Always use `venv` for Python projects** to keep dependencies isolated
+- Each `run:` step gets a fresh shell — you must `source venv/bin/activate` in every step
 
 ---
 
 ## ✅ Try It Yourself
 
 1. Copy `docker.yml` into your repo.
-2. Push to `main` and watch both jobs run.
-3. Change `python:3.11` to `python:3.12` and see if it still works.
-4. Add a step that installs a package inside the container (e.g., `pip install requests`).
+2. Push to `main` and watch all three jobs run.
+3. Notice the `python-venv` job — it creates a virtual environment and activates it.
+4. Add a step that installs a package inside the venv: `pip install requests`
+5. Add a step that runs a Python script using the venv's packages.
+6. Change `python:3.11` to `python:3.12` and see if it still works.
 
 ---
 

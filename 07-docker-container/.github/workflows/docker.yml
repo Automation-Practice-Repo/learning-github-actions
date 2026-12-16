@@ -1,5 +1,6 @@
 # Level 07: Docker Container Demo
 # Shows running jobs/steps inside Docker containers
+# Also demonstrates Python venv (virtual environments)
 
 name: Docker Container Demo
 
@@ -18,6 +19,24 @@ jobs:
 
       - name: Run Python Code
         run: python -c "print('Hello from Python 3.11 container! 🐍')"
+
+  # Python with venv on a regular runner
+  python-venv:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Create virtual environment
+        run: python -m venv venv
+
+      - name: Activate venv and check Python
+        run: |
+          source venv/bin/activate
+          python --version
+          which python
 
   # Single step inside a Node container
   node-step:

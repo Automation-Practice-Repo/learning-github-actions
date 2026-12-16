@@ -29,6 +29,8 @@ Here are extra challenges to help you practice what you've learned. Try these af
 
 ## Level 07: Docker Containers
 1. Run a step inside the `python:3.11` Docker image and print the Python version.
+2. Create a Python virtual environment (`venv`) on a regular Ubuntu runner, activate it, and install a package like `requests`.
+3. Create a `requirements.txt` file and install dependencies inside a venv in your workflow.
 
 ## Level 08: Advanced Patterns
 1. Create a matrix that runs a job on Node.js versions 18, 20, and 22.
