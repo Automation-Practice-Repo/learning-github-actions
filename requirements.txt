@@ -1,0 +1,11 @@
+# Core dependencies for running the Python Full Course notebooks
+nbformat>=5.10.0
+notebook>=7.0.0
+jupyter-core>=5.8.0
+
+# Optional dependencies for advanced/pro notebooks
+# aiohttp - for async HTTP requests (Stage 03 - AsyncIO)
+aiohttp>=3.9.0
+
+# typing-extensions - for advanced type hints (Stage 03 - Metaclasses/Pro)
+typing-extensions>=4.8.0
