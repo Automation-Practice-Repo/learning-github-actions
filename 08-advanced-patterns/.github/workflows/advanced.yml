@@ -1,0 +1,48 @@
+# Level 08: Advanced Patterns
+# Matrix builds, conditionals, outputs, expressions
+
+name: Advanced Patterns
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  # Matrix: test on multiple Node versions
+  test-matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+    steps:
+      - name: Test on Node ${{ matrix.node-version }}
+        run: |
+          echo "Testing with Node.js ${{ matrix.node-version }}"
+          node --version
+
+  # Conditional: only deploy on main
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    needs: test-matrix
+    steps:
+      - name: Deploy to production
+        run: echo "🚀 Deploying to production!"
+
+  # Outputs: pass data between jobs
+  generate-info:
+    runs-on: ubuntu-latest
+    outputs:
+      build-id: ${{ steps.gen.outputs.build-id }}
+    steps:
+      - id: gen
+        run: |
+          BUILD_ID="build-${{ github.run_id }}"
+          echo "build-id=$BUILD_ID" >> $GITHUB_OUTPUT
+
+  use-info:
+    needs: generate-info
+    runs-on: ubuntu-latest
+    steps:
+      - name: Use the build ID
+        run: echo "Build ID from previous job: ${{ needs.generate-info.outputs.build-id }}"

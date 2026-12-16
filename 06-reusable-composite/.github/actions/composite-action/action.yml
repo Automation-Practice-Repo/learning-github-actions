@@ -1,0 +1,14 @@
+name: 'Say Hello'
+description: 'A reusable composite action that greets someone'
+inputs:
+  name:
+    description: 'Who to greet'
+    required: true
+    default: 'Friend'
+runs:
+  using: "composite"
+  steps:
+    - run: echo "Hello ${{ inputs.name }}! 👋"
+      shell: bash
+    - run: echo "Nice to meet you!"
+      shell: bash

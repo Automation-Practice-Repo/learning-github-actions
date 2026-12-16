@@ -1,0 +1,18 @@
+# Level 02: Trigger on Push
+# Runs when code is pushed to main or develop
+
+name: Run on Push
+
+on:
+  push:
+    branches: [ main, develop ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show Trigger Info
+        run: |
+          echo "This workflow was triggered by a push!"
+          echo "Branch: ${{ github.ref }}"
+          echo "Commit message: ${{ github.event.head_commit.message }}"

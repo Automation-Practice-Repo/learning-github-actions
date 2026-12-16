@@ -1,0 +1,31 @@
+# Level 07: Docker Container Demo
+# Shows running jobs/steps inside Docker containers
+
+name: Docker Container Demo
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  # Entire job inside a Python container
+  python-job:
+    runs-on: ubuntu-latest
+    container: python:3.11
+    steps:
+      - name: Check Python Version
+        run: python --version
+
+      - name: Run Python Code
+        run: python -c "print('Hello from Python 3.11 container! 🐍')"
+
+  # Single step inside a Node container
+  node-step:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Node Version
+        run: node --version
+        container: node:20
+
+      - name: Regular Step
+        run: echo "This step runs on the regular runner"

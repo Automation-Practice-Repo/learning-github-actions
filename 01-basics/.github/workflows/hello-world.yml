@@ -1,0 +1,23 @@
+# Level 01: Hello World
+# Your very first GitHub Actions workflow!
+# This runs whenever you push to the main branch.
+
+name: Hello World
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Hello
+        run: echo "Hello, World! 👋"
+
+      - name: Show Date
+        run: date
+
+      - name: Show Current Directory
+        run: pwd

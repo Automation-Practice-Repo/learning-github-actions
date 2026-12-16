@@ -1,0 +1,50 @@
+# Level 03: Jobs & Steps Demo
+# Demonstrates job dependencies (needs) and step conditions (if)
+
+name: Jobs & Steps Demo
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  # Job 1: Build - starts immediately
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Build the app
+        run: echo "🏗️ Building the application..."
+
+      - name: Verify Build
+        run: echo "Build complete!"
+
+  # Job 2: Test - waits for build to finish
+  test:
+    needs: [ build ]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run tests
+        run: echo "🧪 Running tests..."
+
+      - name: Verify Tests
+        run: echo "All tests passed!"
+
+  # Job 3: Deploy - waits for test to finish
+  deploy:
+    needs: [ test ]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to production
+        run: echo "🚀 Deploying to production..."
+
+      - name: Verify Deploy
+        run: echo "Deployment complete!"
+
+  # Job 4: Notify - runs always (success or failure)
+  notify:
+    needs: [ build, test, deploy ]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Send notification
+        run: echo "📢 All jobs finished. Sending notification..."

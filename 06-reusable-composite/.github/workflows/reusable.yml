@@ -1,0 +1,25 @@
+# Reusable Workflow - can be called by other workflows
+name: Reusable Build Workflow
+
+on:
+  workflow_call:
+    inputs:
+      build-command:
+        description: 'Command to run the build'
+        required: true
+        type: string
+    outputs:
+      build-status:
+        description: 'Result of the build'
+        value: ${{ jobs.build.outputs.status }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      status: ${{ steps.build-step.outputs.result }}
+    steps:
+      - id: build-step
+        run: |
+          ${{ inputs.build-command }}
+          echo "result=success" >> $GITHUB_OUTPUT
